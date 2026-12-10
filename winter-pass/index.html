@@ -3,16 +3,18 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <meta name="theme-color" content="#f5ede2" />
+  <meta name="theme-color" content="#0b1628" />
   <meta name="robots" content="noindex, nofollow" />
   <title>Winter & New Year Getaway Pass 🎄</title>
   <style>
     :root {
-      --bg: #f6efe6;
-      --burgundy: #7a1c24;
-      --evergreen: #1e3d2f;
-      --gold: #c59b47;
-      --text: #2c2420;
+      --bg-top: #0b1628;
+      --bg-bottom: #142642;
+      --burgundy: #8f242e;
+      --burgundy-dark: #63151d;
+      --gold: #d6ae5e;
+      --cream: #fbf6ef;
+      --muted-cream: rgba(251, 246, 239, 0.72);
     }
 
     * {
@@ -23,14 +25,14 @@
     }
 
     html {
-      background-color: #f5ede2;
+      background-color: var(--bg-top);
       min-height: 100dvh;
     }
 
     body {
-      background: radial-gradient(circle at top, #fbf6ef 0%, #eadccb 100%);
-      background-color: #f5ede2;
-      color: var(--text);
+      background: radial-gradient(circle at top, #182d4f 0%, var(--bg-top) 58%, #070e1a 100%);
+      background-color: var(--bg-top);
+      color: var(--cream);
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Georgia, serif;
       min-height: 100dvh;
       display: flex;
@@ -54,16 +56,16 @@
     .snowflake {
       position: absolute;
       top: -12px;
-      background: rgba(255, 255, 255, 0.85);
+      background: rgba(255, 255, 255, 0.92);
       border-radius: 50%;
-      box-shadow: 0 0 6px rgba(197, 155, 71, 0.35);
+      box-shadow: 0 0 8px rgba(255, 255, 255, 0.55);
       animation: fall linear infinite;
     }
 
     @keyframes fall {
       0% { transform: translateY(-10px) translateX(0); opacity: 0; }
-      15% { opacity: 0.9; }
-      85% { opacity: 0.8; }
+      15% { opacity: 0.95; }
+      85% { opacity: 0.85; }
       100% { transform: translateY(105dvh) translateX(24px); opacity: 0; }
     }
 
@@ -86,7 +88,7 @@
       font-size: 13px;
       letter-spacing: 0.08em;
       text-transform: uppercase;
-      color: var(--burgundy);
+      color: var(--gold);
       font-weight: 600;
     }
 
@@ -102,13 +104,14 @@
     .countdown-pill {
       padding: 5px 12px;
       border-radius: 999px;
-      background: rgba(255, 250, 243, 0.85);
-      border: 1px solid rgba(197, 155, 71, 0.45);
+      background: rgba(255, 255, 255, 0.08);
+      backdrop-filter: blur(6px);
+      border: 1px solid rgba(214, 174, 94, 0.45);
       font-size: 11.5px;
-      color: var(--evergreen);
+      color: var(--cream);
       font-weight: 600;
       letter-spacing: 0.02em;
-      box-shadow: 0 4px 12px rgba(44, 24, 16, 0.06);
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.25);
     }
 
     .carousel-wrapper {
@@ -139,7 +142,7 @@
       scroll-snap-align: center;
       border-radius: 18px;
       overflow: hidden;
-      box-shadow: 0 14px 34px rgba(44, 24, 16, 0.16);
+      box-shadow: 0 16px 38px rgba(0, 0, 0, 0.48), 0 0 0 1px rgba(214, 174, 94, 0.25);
       background: #faf5ed;
     }
 
@@ -161,15 +164,15 @@
       width: 38px;
       height: 38px;
       border-radius: 50%;
-      border: 1px solid rgba(197, 155, 71, 0.5);
-      background: rgba(251, 246, 239, 0.92);
-      color: var(--burgundy);
+      border: 1px solid rgba(214, 174, 94, 0.55);
+      background: rgba(15, 29, 51, 0.9);
+      color: var(--gold);
       font-size: 18px;
       cursor: pointer;
       display: flex;
       align-items: center;
       justify-content: center;
-      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35);
     }
 
     .nav-btn.prev { left: 10px; }
@@ -192,7 +195,7 @@
       width: 8px;
       height: 8px;
       border-radius: 999px;
-      background: rgba(122, 28, 36, 0.25);
+      background: rgba(251, 246, 239, 0.25);
       border: none;
       padding: 0;
       cursor: pointer;
@@ -201,7 +204,7 @@
 
     .dot.active {
       width: 22px;
-      background: var(--burgundy);
+      background: var(--gold);
     }
 
     .action-area {
@@ -217,14 +220,14 @@
 
     .hint {
       font-size: 13px;
-      color: #6e5d53;
+      color: var(--muted-cream);
       letter-spacing: 0.03em;
     }
 
     .confirm-btn {
       display: none;
-      background: linear-gradient(135deg, var(--burgundy) 0%, #5a1218 100%);
-      color: #fffaf3;
+      background: linear-gradient(135deg, var(--burgundy) 0%, var(--burgundy-dark) 100%);
+      color: var(--cream);
       border: 1px solid var(--gold);
       padding: 13px 28px;
       border-radius: 999px;
@@ -232,7 +235,7 @@
       font-weight: 600;
       letter-spacing: 0.04em;
       cursor: pointer;
-      box-shadow: 0 8px 20px rgba(122, 28, 36, 0.28);
+      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.4);
       animation: popIn 0.35s ease forwards;
     }
 
@@ -247,7 +250,7 @@
       margin-top: 10px;
       font-size: 14px;
       font-weight: 600;
-      color: var(--evergreen);
+      color: var(--gold);
     }
 
     @keyframes popIn {
@@ -303,7 +306,7 @@
   <script>
     // 1. Subtle falling snow
     const snowLayer = document.getElementById('snowLayer');
-    for (let i = 0; i < 24; i++) {
+    for (let i = 0; i < 28; i++) {
       const flake = document.createElement('div');
       flake.className = 'snowflake';
       const size = Math.random() * 5 + 3;
@@ -435,7 +438,7 @@
       launchConfetti();
 
       const phone = "40721196648";
-      const message = "I'M IN! 🎄🥂✨ Can't wait to see uuu! 😍";
+      const message = "I'M IN! 🎄🥂✨";
       const whatsappUrl = `https://wa.me/${phone}?text=${encodeURIComponent(message)}`;
 
       // Short delay so she sees the confetti burst first
@@ -450,7 +453,7 @@
       canvas.width = window.innerWidth;
       canvas.height = window.innerHeight;
 
-      const colors = ['#7a1c24', '#1e3d2f', '#c59b47', '#e6c27a', '#b8323e'];
+      const colors = ['#b8323e', '#2e7d5b', '#d6ae5e', '#f5d28a', '#e04856'];
       const pieces = Array.from({ length: 110 }, () => ({
         x: Math.random() * canvas.width,
         y: Math.random() * canvas.height - canvas.height,
