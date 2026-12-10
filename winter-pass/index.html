@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Winter & New Year Getaway Pass 🎄</title>
+  <style>
+    :root {
+      --bg: #f6efe6;
+      --burgundy: #7a1c24;
+      --evergreen: #1e3d2f;
+      --gold: #c59b47;
+      --text: #2c2420;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      background: radial-gradient(circle at top, #fbf6ef 0%, #ede2d3 100%);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Georgia, serif;
+      min-height: 100dvh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      overflow-x: hidden;
+      padding: 16px 0 24px;
+    }
+
+    .header-bar {
+      width: 100%;
+      max-width: 420px;
+      padding: 0 20px 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 13px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--burgundy);
+      font-weight: 600;
+    }
+
+    .carousel-wrapper {
+      position: relative;
+      width: 100%;
+      max-width: 440px;
+      display: flex;
+      align-items: center;
+    }
+
+    .carousel {
+      display: flex;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      scroll-behavior: smooth;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+      gap: 16px;
+      padding: 6px calc(50vw - min(44vw, 195px));
+      width: 100%;
+    }
+
+    .carousel::-webkit-scrollbar {
+      display: none;
+    }
+
+    .slide {
+      flex: 0 0 min(88vw, 390px);
+      scroll-snap-align: center;
+      border-radius: 18px;
+      overflow: hidden;
+      box-shadow: 0 14px 34px rgba(44, 24, 16, 0.16);
+      background: #faf5ed;
+      transition: transform 0.25s ease;
+      position: relative;
+    }
+
+    .slide img {
+      display: block;
+      width: 100%;
+      height: auto;
+      aspect-ratio: 3 / 4;
+      object-fit: cover;
+      user-select: none;
+      -webkit-user-drag: none;
+    }
+
+    .nav-btn {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      z-index: 10;
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      border: 1px solid rgba(197, 155, 71, 0.5);
+      background: rgba(251, 246, 239, 0.92);
+      color: var(--burgundy);
+      font-size: 18px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+      transition: opacity 0.2s ease, transform 0.15s ease;
+    }
+
+    .nav-btn:active {
+      transform: translateY(-50%) scale(0.94);
+    }
+
+    .nav-btn.prev { left: 10px; }
+    .nav-btn.next { right: 10px; }
+    .nav-btn:disabled { opacity: 0; pointer-events: none; }
+
+    @media (max-width: 520px) {
+      .nav-btn { display: none; }
+    }
+
+    .dots {
+      display: flex;
+      gap: 8px;
+      margin-top: 14px;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 999px;
+      background: rgba(122, 28, 36, 0.25);
+      border: none;
+      padding: 0;
+      cursor: pointer;
+      transition: all 0.25s ease;
+    }
+
+    .dot.active {
+      width: 22px;
+      background: var(--burgundy);
+    }
+
+    .action-area {
+      margin-top: 16px;
+      min-height: 52px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 0 20px;
+      text-align: center;
+    }
+
+    .hint {
+      font-size: 13px;
+      color: #6e5d53;
+      letter-spacing: 0.03em;
+    }
+
+    .confirm-btn {
+      display: none;
+      background: linear-gradient(135deg, var(--burgundy) 0%, #5a1218 100%);
+      color: #fffaf3;
+      border: 1px solid var(--gold);
+      padding: 13px 28px;
+      border-radius: 999px;
+      font-size: 15px;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      cursor: pointer;
+      box-shadow: 0 8px 20px rgba(122, 28, 36, 0.28);
+      animation: popIn 0.35s ease forwards;
+    }
+
+    .confirm-btn.visible {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .confirm-btn:active {
+      transform: scale(0.97);
+    }
+
+    .confirmed-msg {
+      display: none;
+      margin-top: 10px;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--evergreen);
+    }
+
+    @keyframes popIn {
+      from { opacity: 0; transform: translateY(8px) scale(0.96); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    canvas#confetti {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 999;
+    }
+  </style>
+</head>
+<body>
+  <canvas id="confetti"></canvas>
+
+  <div class="header-bar">
+    <span>Holiday Pass • 2026</span>
+    <span id="counter">1 / 6</span>
+  </div>
+
+  <div class="carousel-wrapper">
+    <button class="nav-btn prev" id="prevBtn" aria-label="Previous card">&#8592;</button>
+
+    <div class="carousel" id="carousel">
+      <div class="slide"><img src="assets/00-cover.jpg" alt="Our Winter & New Year Getaway Pass" /></div>
+      <div class="slide"><img src="assets/01-christmas.jpg" alt="01 Christmas at Home" /></div>
+      <div class="slide"><img src="assets/02-oradea.jpg" alt="02 Oradea" /></div>
+      <div class="slide"><img src="assets/03-budapest.jpg" alt="03 New Year's in Budapest" /></div>
+      <div class="slide"><img src="assets/04-bucketlist.jpg" alt="04 Must-Dos Before 2026 Ends" /></div>
+      <div class="slide"><img src="assets/05-more.jpg" alt="05 And Much More" /></div>
+    </div>
+
+    <button class="nav-btn next" id="nextBtn" aria-label="Next card">&#8594;</button>
+  </div>
+
+  <div class="dots" id="dots"></div>
+
+  <div class="action-area">
+    <p class="hint" id="hintText">Swipe through all cards &rarr;</p>
+    <button class="confirm-btn" id="confirmBtn">I'm In! Lock It In 🎄🥂</button>
+    <p class="confirmed-msg" id="confirmedMsg">Seat confirmed! Now go tell him your reaction 😂</p>
+  </div>
+
+  <script>
+    const carousel = document.getElementById('carousel');
+    const slides = Array.from(carousel.querySelectorAll('.slide'));
+    const dotsContainer = document.getElementById('dots');
+    const counter = document.getElementById('counter');
+    const prevBtn = document.getElementById('prevBtn');
+    const nextBtn = document.getElementById('nextBtn');
+    const hintText = document.getElementById('hintText');
+    const confirmBtn = document.getElementById('confirmBtn');
+    const confirmedMsg = document.getElementById('confirmedMsg');
+
+    let currentIndex = 0;
+
+    // Build pagination dots
+    slides.forEach((_, idx) => {
+      const dot = document.createElement('button');
+      dot.className = 'dot' + (idx === 0 ? ' active' : '');
+      dot.setAttribute('aria-label', `Go to card ${idx + 1}`);
+      dot.addEventListener('click', () => goToSlide(idx));
+      dotsContainer.appendChild(dot);
+    });
+
+    const dots = Array.from(dotsContainer.querySelectorAll('.dot'));
+
+    function goToSlide(index) {
+      const clamped = Math.max(0, Math.min(slides.length - 1, index));
+      slides[clamped].scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+    }
+
+    function updateUI(index) {
+      currentIndex = index;
+      counter.textContent = `${index + 1} / ${slides.length}`;
+      dots.forEach((d, i) => d.classList.toggle('active', i === index));
+      prevBtn.disabled = index === 0;
+      nextBtn.disabled = index === slides.length - 1;
+
+      if (index === slides.length - 1) {
+        hintText.style.display = 'none';
+        confirmBtn.classList.add('visible');
+      } else {
+        hintText.style.display = 'block';
+        confirmBtn.classList.remove('visible');
+      }
+    }
+
+    // Track active slide on scroll
+    let scrollTimeout;
+    carousel.addEventListener('scroll', () => {
+      clearTimeout(scrollTimeout);
+      scrollTimeout = setTimeout(() => {
+        const center = carousel.scrollLeft + carousel.offsetWidth / 2;
+        let closest = 0;
+        let minDist = Infinity;
+        slides.forEach((slide, idx) => {
+          const slideCenter = slide.offsetLeft + slide.offsetWidth / 2;
+          const dist = Math.abs(center - slideCenter);
+          if (dist < minDist) {
+            minDist = dist;
+            closest = idx;
+          }
+        });
+        updateUI(closest);
+      }, 40);
+    });
+
+    prevBtn.addEventListener('click', () => goToSlide(currentIndex - 1));
+    nextBtn.addEventListener('click', () => goToSlide(currentIndex + 1));
+
+    // Keyboard navigation for desktop
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowRight') goToSlide(currentIndex + 1);
+      if (e.key === 'ArrowLeft') goToSlide(currentIndex - 1);
+    });
+
+    // Confetti celebration on confirmation
+    confirmBtn.addEventListener('click', () => {
+      confirmBtn.textContent = "Confirmed! 2026 -> 2027 ❤️";
+      confirmedMsg.style.display = 'block';
+      launchConfetti();
+    });
+
+    function launchConfetti() {
+      const canvas = document.getElementById('confetti');
+      const ctx = canvas.getContext('2d');
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+
+      const colors = ['#7a1c24', '#1e3d2f', '#c59b47', '#e6c27a', '#b8323e'];
+      const pieces = Array.from({ length: 110 }, () => ({
+        x: Math.random() * canvas.width,
+        y: Math.random() * canvas.height - canvas.height,
+        r: Math.random() * 6 + 4,
+        d: Math.random() * 110,
+        color: colors[Math.floor(Math.random() * colors.length)],
+        tilt: Math.random() * 10 - 10,
+        tiltAngle: 0,
+        tiltSpeed: Math.random() * 0.07 + 0.04
+      }));
+
+      let frame = 0;
+      function draw() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        pieces.forEach((p) => {
+          p.tiltAngle += p.tiltSpeed;
+          p.y += (Math.cos(p.d) + 3 + p.r / 2) * 0.9;
+          p.x += Math.sin(p.d) * 1.2;
+          p.tilt = Math.sin(p.tiltAngle) * 12;
+
+          ctx.beginPath();
+          ctx.lineWidth = p.r;
+          ctx.strokeStyle = p.color;
+          ctx.moveTo(p.x + p.tilt + p.r / 2, p.y);
+          ctx.lineTo(p.x + p.tilt, p.y + p.tilt + p.r / 2);
+          ctx.stroke();
+        });
+        frame++;
+        if (frame < 180) requestAnimationFrame(draw);
+        else ctx.clearRect(0, 0, canvas.width, canvas.height);
+      }
+      draw();
+    }
+
+    updateUI(0);
+  </script>
+</body>
+</html>
