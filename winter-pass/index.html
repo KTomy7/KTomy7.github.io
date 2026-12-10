@@ -317,11 +317,20 @@
       if (e.key === 'ArrowLeft') goToSlide(currentIndex - 1);
     });
 
-    // Confetti celebration on confirmation
+    // Confetti celebration + open pre-filled WhatsApp message
     confirmBtn.addEventListener('click', () => {
       confirmBtn.textContent = "Confirmed! 2026 -> 2027 ❤️";
       confirmedMsg.style.display = 'block';
       launchConfetti();
+
+      const phone = "40721196648"; // Romania example: 40 + 7xxxxxxxx (no + or spaces)
+      const message = "I'M IN! 🎄🥂✨ Can't wait to see you!";
+      const whatsappUrl = `https://wa.me/${phone}?text=${encodeURIComponent(message)}`;
+
+      // Short delay so she sees the confetti burst first
+      setTimeout(() => {
+        window.location.href = whatsappUrl;
+      }, 900);
     });
 
     function launchConfetti() {
