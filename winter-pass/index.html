@@ -61,7 +61,7 @@
     }
 
     .header-bar,
-    .countdown-pill,
+    .countdowns,
     .carousel-wrapper,
     .dots,
     .action-area {
@@ -83,16 +83,24 @@
       font-weight: 600;
     }
 
-    .countdown-pill {
+    .countdowns {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      justify-content: center;
       margin-bottom: 10px;
-      padding: 5px 14px;
+      padding: 0 16px;
+    }
+
+    .countdown-pill {
+      padding: 5px 12px;
       border-radius: 999px;
-      background: rgba(255, 250, 243, 0.8);
+      background: rgba(255, 250, 243, 0.85);
       border: 1px solid rgba(197, 155, 71, 0.45);
-      font-size: 12px;
+      font-size: 11.5px;
       color: var(--evergreen);
       font-weight: 600;
-      letter-spacing: 0.03em;
+      letter-spacing: 0.02em;
       box-shadow: 0 4px 12px rgba(44, 24, 16, 0.06);
     }
 
@@ -257,7 +265,10 @@
     <span id="counter">1 / 6</span>
   </div>
 
-  <div class="countdown-pill" id="countdown">Loading countdown...</div>
+  <div class="countdowns" id="countdowns">
+    <div class="countdown-pill" id="xmasCountdown"></div>
+    <div class="countdown-pill" id="nyCountdown"></div>
+  </div>
 
   <div class="carousel-wrapper">
     <button class="nav-btn prev" id="prevBtn" aria-label="Previous card">&#8592;</button>
@@ -297,33 +308,47 @@
       snowLayer.appendChild(flake);
     }
 
-    // 2. Live countdown (Christmas -> New Year's Midnight)
-    const countdownEl = document.getElementById('countdown');
-    function updateCountdown() {
-      const now = new Date();
-      const christmas = new Date('2026-12-24T18:00:00');
-      const newYear = new Date('2027-01-01T00:00:00');
+    // 2. Dual live countdowns (auto-hides expired ones)
+    const xmasEl = document.getElementById('xmasCountdown');
+    const nyEl = document.getElementById('nyCountdown');
 
-      let target = christmas;
-      let label = 'until Christmas together 🎄';
-      if (now >= christmas && now < newYear) {
-        target = newYear;
-        label = 'until our midnight kiss in Budapest 🥂';
-      } else if (now >= newYear) {
-        countdownEl.textContent = '2027 has officially started ❤️🥂';
-        return;
-      }
-
-      const diff = target - now;
+    function formatRemaining(diff) {
       const days = Math.floor(diff / (1000 * 60 * 60 * 24));
       const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
       const mins = Math.floor((diff / (1000 * 60)) % 60);
       const secs = Math.floor((diff / 1000) % 60);
-
-      countdownEl.textContent = `${days}d ${hours}h ${mins}m ${secs}s ${label}`;
+      return `${days}d ${hours}h ${mins}m ${secs}s`;
     }
-    updateCountdown();
-    setInterval(updateCountdown, 1000);
+
+    function updateCountdowns() {
+      const now = new Date();
+      const christmas = new Date('2026-12-24T18:00:00');
+      const newYear = new Date('2027-01-01T00:00:00');
+
+      const xmasDiff = christmas - now;
+      const nyDiff = newYear - now;
+
+      if (xmasDiff > 0) {
+        xmasEl.style.display = 'inline-block';
+        xmasEl.textContent = `🎄 Christmas: ${formatRemaining(xmasDiff)}`;
+      } else {
+        xmasEl.style.display = 'none';
+      }
+
+      if (nyDiff > 0) {
+        nyEl.style.display = 'inline-block';
+        nyEl.textContent = `🥂 New Year Kiss: ${formatRemaining(nyDiff)}`;
+      } else {
+        nyEl.style.display = 'none';
+      }
+
+      if (xmasDiff <= 0 && nyDiff <= 0) {
+        xmasEl.style.display = 'inline-block';
+        xmasEl.textContent = '✨ Happy 2027 together ❤️';
+      }
+    }
+    updateCountdowns();
+    setInterval(updateCountdowns, 1000);
 
     // 3. Carousel & UI controls
     const carousel = document.getElementById('carousel');
@@ -403,7 +428,7 @@
       launchConfetti();
 
       const phone = "40721196648"; // Romania example: 40 + 7xxxxxxxx (no + or spaces)
-      const message = "I'M IN! 🎄🥂✨ Can't wait to see uu! ❤️";
+      const message = "I'M IN! 🎄🥂✨ Can't wait to see uuu! 😍";
       const whatsappUrl = `https://wa.me/${phone}?text=${encodeURIComponent(message)}`;
 
       // Short delay so she sees the confetti burst first
