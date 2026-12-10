@@ -3,6 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#f5ede2" />
   <meta name="robots" content="noindex, nofollow" />
   <title>Winter & New Year Getaway Pass 🎄</title>
   <style>
@@ -21,8 +22,14 @@
       -webkit-tap-highlight-color: transparent;
     }
 
+    html {
+      background-color: #f5ede2;
+      min-height: 100dvh;
+    }
+
     body {
       background: radial-gradient(circle at top, #fbf6ef 0%, #eadccb 100%);
+      background-color: #f5ede2;
       color: var(--text);
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Georgia, serif;
       min-height: 100dvh;
@@ -427,7 +434,7 @@
       confirmedMsg.style.display = 'block';
       launchConfetti();
 
-      const phone = "40721196648"; // Romania example: 40 + 7xxxxxxxx (no + or spaces)
+      const phone = "40721196648";
       const message = "I'M IN! 🎄🥂✨ Can't wait to see uuu! 😍";
       const whatsappUrl = `https://wa.me/${phone}?text=${encodeURIComponent(message)}`;
 
