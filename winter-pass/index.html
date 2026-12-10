@@ -214,6 +214,7 @@
       flex-direction: column;
       align-items: center;
       justify-content: center;
+      gap: 10px;
       padding: 0 20px;
       text-align: center;
     }
@@ -224,19 +225,23 @@
       letter-spacing: 0.03em;
     }
 
-    .confirm-btn {
+    .confirm-btn,
+    .whatsapp-btn {
       display: none;
-      background: linear-gradient(135deg, var(--burgundy) 0%, var(--burgundy-dark) 100%);
-      color: var(--cream);
-      border: 1px solid var(--gold);
-      padding: 13px 28px;
       border-radius: 999px;
       font-size: 15px;
       font-weight: 600;
       letter-spacing: 0.04em;
       cursor: pointer;
-      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.4);
       animation: popIn 0.35s ease forwards;
+    }
+
+    .confirm-btn {
+      background: linear-gradient(135deg, var(--burgundy) 0%, var(--burgundy-dark) 100%);
+      color: var(--cream);
+      border: 1px solid var(--gold);
+      padding: 13px 28px;
+      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.4);
     }
 
     .confirm-btn.visible {
@@ -245,9 +250,23 @@
       gap: 8px;
     }
 
+    .whatsapp-btn {
+      background: rgba(255, 255, 255, 0.1);
+      color: var(--cream);
+      border: 1px solid rgba(214, 174, 94, 0.75);
+      padding: 11px 24px;
+      font-size: 14px;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.3);
+    }
+
+    .whatsapp-btn.visible {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
     .confirmed-msg {
       display: none;
-      margin-top: 10px;
       font-size: 14px;
       font-weight: 600;
       color: var(--gold);
@@ -300,7 +319,8 @@
   <div class="action-area">
     <p class="hint" id="hintText">Swipe through all cards &rarr;</p>
     <button class="confirm-btn" id="confirmBtn">I'm In! 🎄🥂</button>
-    <p class="confirmed-msg" id="confirmedMsg">Seat confirmed! Now go tell him your reaction 😂</p>
+    <p class="confirmed-msg" id="confirmedMsg">Seat confirmed! 2026 -> 2027 ❤️✨</p>
+    <button class="whatsapp-btn" id="whatsappBtn">Message him 💬</button>
   </div>
 
   <script>
@@ -370,8 +390,10 @@
     const hintText = document.getElementById('hintText');
     const confirmBtn = document.getElementById('confirmBtn');
     const confirmedMsg = document.getElementById('confirmedMsg');
+    const whatsappBtn = document.getElementById('whatsappBtn');
 
     let currentIndex = 0;
+    let isConfirmed = false;
 
     slides.forEach((_, idx) => {
       const dot = document.createElement('button');
@@ -397,10 +419,15 @@
 
       if (index === slides.length - 1) {
         hintText.style.display = 'none';
-        confirmBtn.classList.add('visible');
+        if (!isConfirmed) {
+          confirmBtn.classList.add('visible');
+        } else {
+          whatsappBtn.classList.add('visible');
+        }
       } else {
         hintText.style.display = 'block';
         confirmBtn.classList.remove('visible');
+        whatsappBtn.classList.remove('visible');
       }
     }
 
@@ -431,20 +458,21 @@
       if (e.key === 'ArrowLeft') goToSlide(currentIndex - 1);
     });
 
-    // Confetti celebration + open pre-filled WhatsApp message
+    // Step 1: Trigger confetti + reveal "Message him 💬" button
     confirmBtn.addEventListener('click', () => {
-      confirmBtn.textContent = "Confirmed! 2026 -> 2027 ❤️";
+      isConfirmed = true;
+      confirmBtn.classList.remove('visible');
       confirmedMsg.style.display = 'block';
+      whatsappBtn.classList.add('visible');
       launchConfetti();
+    });
 
+    // Step 2: Open WhatsApp with pre-filled message when she taps "Message him 💬"
+    whatsappBtn.addEventListener('click', () => {
       const phone = "40721196648";
-      const message = "I'M IN! 🎄🥂✨";
+      const message = "I'M IN! 🎄🥂✨ Can't wait to see uuu! 😍";
       const whatsappUrl = `https://wa.me/${phone}?text=${encodeURIComponent(message)}`;
-
-      // Short delay so she sees the confetti burst first
-      setTimeout(() => {
-        window.location.href = whatsappUrl;
-      }, 900);
+      window.location.href = whatsappUrl;
     });
 
     function launchConfetti() {
